@@ -1,4 +1,4 @@
-# Isotope Carillon configuration constants
+// Isotope Carillon configuration constants
 
 export const CONFIG = {
   title: 'Isotope Carillon',
