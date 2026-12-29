@@ -9,6 +9,127 @@
 <body>
   <main id="game-container">
     <canvas id="game-canvas" aria-label="Isotope Carillon game canvas"></canvas>
+
+    <!-- UI Overlay Layer -->
+    <div id="ui-overlay">
+      <!-- Top-right quick audio toggle -->
+      <button id="btn-audio-toggle" class="icon-btn" type="button" aria-label="Toggle music">
+        <span id="audio-icon">♪</span>
+        <span id="audio-label">AUDIO ON</span>
+      </button>
+
+      <!-- Main Menu Screen -->
+      <section id="screen-menu" class="screen active" aria-label="Main Menu">
+        <div class="logo-wrap">
+          <div class="logo-emblem" aria-hidden="true">
+            <span class="emblem-ring ring-a"></span>
+            <span class="emblem-ring ring-b"></span>
+            <span class="emblem-core"></span>
+          </div>
+          <h1 class="game-logo">
+            <span class="logo-top">ISOTOPE</span>
+            <span class="logo-bottom">CARILLON</span>
+          </h1>
+          <p class="logo-tagline">HARMONIC REACTOR PROTOCOL</p>
+        </div>
+
+        <nav class="menu-buttons" aria-label="Primary actions">
+          <button id="btn-play" class="neon-btn primary" type="button">
+            <span>PLAY</span>
+          </button>
+          <button id="btn-levels" class="neon-btn" type="button">
+            <span>LEVEL SELECT</span>
+          </button>
+          <button id="btn-settings" class="neon-btn" type="button">
+            <span>SETTINGS</span>
+          </button>
+          <button id="btn-credits" class="neon-btn" type="button">
+            <span>CREDITS</span>
+          </button>
+        </nav>
+
+        <p class="menu-footer">PHASE 2 · MAIN MENU BUILD</p>
+      </section>
+
+      <!-- Level Select Screen -->
+      <section id="screen-levels" class="screen" aria-label="Level Select">
+        <div class="glass-panel">
+          <h2 class="panel-title">LEVEL SELECT</h2>
+          <div class="level-grid">
+            <button class="level-card" type="button" data-level="1">
+              <span class="lvl-num">01</span>
+              <span class="lvl-name">ALPHA CORE</span>
+              <span class="lvl-meta">UNLOCKED</span>
+            </button>
+            <button class="level-card" type="button" data-level="2">
+              <span class="lvl-num">02</span>
+              <span class="lvl-name">RESONANCE RING</span>
+              <span class="lvl-meta">UNLOCKED</span>
+            </button>
+            <button class="level-card" type="button" data-level="3">
+              <span class="lvl-num">03</span>
+              <span class="lvl-name">CHIME CHAMBER</span>
+              <span class="lvl-meta">UNLOCKED</span>
+            </button>
+            <button class="level-card locked" type="button" data-level="4" disabled>
+              <span class="lvl-num">04</span>
+              <span class="lvl-name">DECAY CASCADE</span>
+              <span class="lvl-meta">LOCKED</span>
+            </button>
+          </div>
+          <div class="panel-actions">
+            <button id="btn-levels-back" class="neon-btn" type="button"><span>BACK</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Screen -->
+      <section id="screen-settings" class="screen" aria-label="Settings">
+        <div class="glass-panel">
+          <h2 class="panel-title">SETTINGS</h2>
+          <div class="setting-row">
+            <label for="slider-music">MUSIC VOLUME</label>
+            <input id="slider-music" type="range" min="0" max="100" value="45" />
+            <span id="val-music">45%</span>
+          </div>
+          <div class="setting-row">
+            <label for="slider-sfx">SFX VOLUME</label>
+            <input id="slider-sfx" type="range" min="0" max="100" value="60" />
+            <span id="val-sfx">60%</span>
+          </div>
+          <div class="setting-row">
+            <label for="toggle-mute">MUTE ALL</label>
+            <input id="toggle-mute" type="checkbox" />
+            <span id="val-mute">OFF</span>
+          </div>
+          <div class="panel-actions">
+            <button id="btn-settings-back" class="neon-btn" type="button"><span>BACK</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Credits Screen -->
+      <section id="screen-credits" class="screen" aria-label="Credits">
+        <div class="glass-panel">
+          <h2 class="panel-title">CREDITS</h2>
+          <div class="credits-list">
+            <p><strong>ISOTOPE CARILLON</strong></p>
+            <p>Engine &amp; Design — Isotope Studio</p>
+            <p>Audio Synthesis — Web Audio API Carillon Synth</p>
+            <p>Rendering — HTML5 Canvas 2D</p>
+          </div>
+          <div class="panel-actions">
+            <button id="btn-credits-back" class="neon-btn" type="button"><span>BACK</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- In-Game HUD Return Button -->
+      <div id="hud-bar" class="hud-bar hidden">
+        <button id="btn-menu-return" class="icon-btn" type="button">← MENU</button>
+        <span id="hud-level-label">LEVEL 01 · ALPHA CORE</span>
+      </div>
+    </div>
   </main>
   <script type="module" src="./src/main.js"></script>
 </body>
